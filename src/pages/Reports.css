@@ -1,0 +1,110 @@
+/* Container */
+.reports-container {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1000px;
+  margin: auto;
+  background-color: #f7f8fa;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Header */
+.reports-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Controls (Date pickers + buttons) */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.controls input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.controls input[type="date"]:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.controls button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background-color: #0056b3;
+}
+
+/* Table */
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.reports-table th, 
+.reports-table td {
+  padding: 12px 15px;
+  text-align: center;
+}
+
+.reports-table th {
+  background-color: #e0e7ff;
+  color: #333;
+  font-weight: 600;
+}
+
+.reports-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.reports-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.reports-table tbody tr:hover {
+  background-color: #dbeafe;
+}
+
+/* No data row */
+.no-data {
+  text-align: center;
+  color: #777;
+  padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls button, .controls input[type="date"] {
+    width: 100%;
+  }
+
+  .reports-table {
+    font-size: 12px;
+  }
+}

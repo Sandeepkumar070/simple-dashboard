@@ -1,0 +1,12 @@
+.header {
+  background-color: #fff;
+  padding: 8px 20px;              /* reduced padding (was 15px 25px) */
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  height: 35px;                   /* optional fixed height */
+}

@@ -1,0 +1,133 @@
+.users-container {
+  padding: 20px;
+  background-color: #f8f9fb;
+  min-height: 100vh;
+}
+
+.users-container h2 {
+  margin-bottom: 5px;
+}
+
+.users-container p {
+  margin-bottom: 20px;
+  color: #555;
+  font-size: 14px;
+}
+
+/* === Card Grid === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.modern-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.modern-card h3 {
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.modern-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Card Colors */
+.modern-card.blue {
+  border-top: 3px solid #4a90e2;
+}
+.modern-card.green {
+  border-top: 3px solid #43a047;
+}
+.modern-card.orange {
+  border-top: 3px solid #fb8c00;
+}
+.modern-card.purple {
+  border-top: 3px solid #8e24aa;
+}
+.modern-card.red {
+  border-top: 3px solid #e53935;
+}
+
+/* Table wrapper */
+.table-wrapper {
+  overflow-x: auto;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Table styling */
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.tickets-table th,
+.tickets-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.tickets-table th {
+  background-color: #f1f1f1;
+  font-weight: 600;
+}
+
+.tickets-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Close button */
+.close-btn {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background-color: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

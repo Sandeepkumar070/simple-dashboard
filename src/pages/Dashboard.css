@@ -1,0 +1,304 @@
+/* === Container === */
+.dashboard-container {
+  padding: 15px;
+  background-color: #f8f9fb;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* === Top Card Grid === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* === Card === */
+.modern-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 130px;
+}
+
+.modern-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h3 {
+  font-size: 12px;
+  color: #333;
+  font-weight: 600;
+  margin: 0;
+}
+
+.update-time {
+  font-size: 10px;
+  color: #999;
+  margin-top: 3px;
+}
+
+.card-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.unit {
+  font-size: 11px;
+  color: #666;
+}
+
+.quality-circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4a90e2;
+}
+
+.description {
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.status-tag {
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-tag.good {
+  background-color: #e0f7fa;
+  color: #00796b;
+}
+
+.status-tag.high {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.status-tag.excellent {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 6px;
+  padding: 3px 5px;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn + .btn {
+  margin-left: 4px;
+}
+
+.btn-outline {
+  border: 1px solid #ccc;
+  background: transparent;
+  color: #333;
+}
+
+.btn-outline:hover {
+  background: #f1f1f1;
+}
+
+.btn-filled {
+  background: linear-gradient(90deg, #4a90e2, #007bff);
+  color: #fff;
+  border: none;
+}
+
+.btn-filled:hover {
+  opacity: 0.9;
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 5px;
+  background: #e9ecef;
+  margin: 5px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #4a90e2, #007bff);
+}
+
+/* === Card Colors === */
+.modern-card.blue {
+  border-top: 3px solid #4a90e2;
+}
+.modern-card.green {
+  border-top: 3px solid #43a047;
+}
+.modern-card.red {
+  border-top: 3px solid #e53935;
+}
+.modern-card.orange {
+  border-top: 3px solid #fb8c00;
+}
+.modern-card.purple {
+  border-top: 3px solid #8e24aa;
+}
+
+/* === Chart Grid === */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 8px 10px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.chart-container {
+  flex: 1;
+  width: 100%;
+}
+
+/* === Circular Charts Section === */
+.circle-section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.circle-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.circle-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  justify-items: center;
+}
+
+.circle-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circular-chart {
+  width: 60px;
+  height: 60px;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 3.8;
+}
+
+.circle {
+  fill: none;
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.percentage {
+  fill: #333;
+  font-size: 9px;
+  text-anchor: middle;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.chart-label {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+
+/* === Responsive === */
+@media (max-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chart-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .circle-chart-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+  .circle-chart-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .circle-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
