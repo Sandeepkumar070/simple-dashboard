@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import "./Users.css";
 
 const Users = () => {
-  // Sample tickets data
   const [tickets, setTickets] = useState([
     {
       id: "TCK-001",
@@ -46,15 +45,15 @@ const Users = () => {
     },
   ]);
 
-  const closeTicket = (id) => {
-    setTickets(
-      tickets.map((ticket) =>
-        ticket.id === id ? { ...ticket, status: "Closed" } : ticket
-      )
-    );
-  };
+  // Popup state
+  const [showPopup, setShowPopup] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState(null);
+  const [closeData, setCloseData] = useState({
+    closeDateTime: "",
+    remark: "",
+  });
 
-  // Compute card stats
+  // Card Stats
   const totalOpen = tickets.filter((t) => t.status === "Open").length;
   const productionOpen = tickets.filter(
     (t) => t.status === "Open" && t.department === "Production"
@@ -77,11 +76,47 @@ const Users = () => {
     { title: "Power Loss Tickets", value: powerLossOpen, color: "red" },
   ];
 
+  // Handle popup open
+  const openClosePopup = (ticket) => {
+    setSelectedTicket(ticket);
+    setShowPopup(true);
+  };
+
+  // Handle form field change
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setCloseData({ ...closeData, [name]: value });
+  };
+
+  // Handle closing ticket after popup submit
+  const handleCloseTicket = () => {
+    if (!closeData.closeDateTime || !closeData.remark) {
+      alert("Please fill in Date/Time and Remark before closing the ticket!");
+      return;
+    }
+
+    setTickets(
+      tickets.map((t) =>
+        t.id === selectedTicket.id
+          ? {
+              ...t,
+              status: "Closed",
+              closedAt: closeData.closeDateTime,
+              remark: closeData.remark,
+            }
+          : t
+      )
+    );
+
+    // Reset and close popup
+    setCloseData({ closeDateTime: "", remark: "" });
+    setShowPopup(false);
+    setSelectedTicket(null);
+  };
+
   return (
     <div className="users-container">
-    
-
-      {/* Top Cards */}
+      {/* Cards Section */}
       <div className="card-grid">
         {cards.map((card, index) => (
           <div key={index} className={`modern-card ${card.color}`}>
@@ -118,7 +153,7 @@ const Users = () => {
                   {ticket.status === "Open" && (
                     <button
                       className="close-btn"
-                      onClick={() => closeTicket(ticket.id)}
+                      onClick={() => openClosePopup(ticket)}
                     >
                       Close Ticket
                     </button>
@@ -129,6 +164,45 @@ const Users = () => {
           </tbody>
         </table>
       </div>
+
+      {/* === Popup Modal === */}
+      {showPopup && (
+        <div className="popup-overlay">
+          <div className="popup-box">
+            <h3>Close Ticket - {selectedTicket.id}</h3>
+            <p><strong>Department:</strong> {selectedTicket.department}</p>
+            <p><strong>Loss Type:</strong> {selectedTicket.lossType}</p>
+
+            <div className="popup-form">
+              <label>Close Date & Time:</label>
+              <input
+                type="datetime-local"
+                name="closeDateTime"
+                value={closeData.closeDateTime}
+                onChange={handleInputChange}
+              />
+
+              <label>Remark:</label>
+              <textarea
+                name="remark"
+                rows="3"
+                placeholder="Enter remark..."
+                value={closeData.remark}
+                onChange={handleInputChange}
+              ></textarea>
+            </div>
+
+            <div className="popup-buttons">
+              <button className="confirm-btn" onClick={handleCloseTicket}>
+                Confirm Close
+              </button>
+              <button className="cancel-btn" onClick={() => setShowPopup(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
